@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* Configuramos el comportamiento global del documento */
+@layer base {
+  :root {
+    --background: #ffffff;
+    --foreground: #0f172a;
+  }
+
+  html {
+    /* Esto hace que al hacer clic en el Navbar, el scroll sea suave */
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    /* Optimizamos la renderización de fuentes para pantallas de netbook */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* --- Animaciones Personalizadas --- */
+
+/* 1. Animación de flotación para los emojis de las Features */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* 2. Animación de rebote suave (opcional) */
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(-5%); animation-timing-function: cubic-bezier(0.8, 0, 1, 1); }
+  50% { transform: translateY(0); animation-timing-function: cubic-bezier(0, 0, 0.2, 1); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 3s infinite;
+}
+
+/* 3. Utilidad para limitar texto largo (Line Clamp) */
+/* Por si los textos de tus servicios son muy distintos en largo */
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Estilos para que el scrollbar se vea más moderno en Windows/Linux */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3b82f6; /* Azul Nexcore */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
